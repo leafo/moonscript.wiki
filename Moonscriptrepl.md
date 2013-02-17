@@ -20,6 +20,21 @@ Note: use backslash or tab to start a block
 > S = (x) -> x*x
 > [S x for x = 1,10]
 {1,4,9,16,25,36,49,64,81,100}
+> for i = 1,5 \
+>>  print 'hello', i
+>> 
+hello	1
+hello	2
+hello	3
+hello	4
+hello	5
+```
+
+Like Lua, it also understands `-l` for 'load library' and `-e` for 'evaluate expression':
+
+```
+scratch$ mooni -llfs -e 'lfs.currentdir!'
+/home/steve/moonscript/scratch
 ```
 
 ```moon
