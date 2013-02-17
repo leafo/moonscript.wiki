@@ -1,7 +1,8 @@
 ## Modules
  * [[ListClass]]
- * [[FlagsParser]]
+ * [[Flags Parser]]
+ * [[Pretty Table Dumper]]
 
 ## Utilies
 
-[[MoonscriptREPL]]
+ * [[MoonscriptREPL]]
