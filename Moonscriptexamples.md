@@ -1,6 +1,6 @@
 ## Modules
-[[ListClass]]
-[[FlagsParser]]
+ * [[ListClass]]
+ * [[FlagsParser]]
 
 ## Utilies
 
