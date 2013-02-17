@@ -3,6 +3,6 @@
  * [[Flags Parser]]
  * [[Pretty Table Dumper]]
 
-## Utilies
+## Utilities
 
  * [[MoonscriptREPL]]
