@@ -6,3 +6,8 @@
 ## Utilities
 
  * [[MoonscriptREPL]]
+
+## Moonscript Idioms
+
+ * [[Exception Handling]]
+
