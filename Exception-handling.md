@@ -2,7 +2,7 @@ Although people might think that a modern language needs `try/catch`, the usual 
 
 For example, 
 
-```Moon
+```moon
 try = (f) ->
     ok,err = pcall f
     if not ok then err\gsub '^[^:]+:%d+: ',''
