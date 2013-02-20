@@ -2,6 +2,7 @@
  * [[ListClass]]
  * [[Flags Parser]]
  * [[Pretty Table Dumper]]
+ * [[permutations]]
 
 ## Utilities
 
