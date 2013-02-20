@@ -3,6 +3,7 @@
  * [[Flags Parser]]
  * [[Pretty Table Dumper]]
  * [[permutations]]
+ * [[Immutable object fields]]
 
 ## Utilities
 
