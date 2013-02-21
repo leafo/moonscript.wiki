@@ -2,6 +2,7 @@
  * [[ListClass]]
  * [[Flags Parser]]
  * [[Pretty Table Dumper]]
+ * [[Alternative Table Dumper (with indentation)]]
  * [[permutations]]
  * [[Immutable object fields]]
  * [[Table flattening]]
@@ -18,4 +19,3 @@
 
 * [[Windows Issues]]
 * [[wxLua]]
-
