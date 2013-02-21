@@ -1,0 +1,22 @@
+## Web
+* [Lapis](https://github.com/leafo/lapis) &mdash; A fully featured web framework for use with Nginx/OpenResty
+* [MoonRocks](https://github.com/leafo/moonrocks-site) &mdash; A website built with Lapis for submitting and hosting Lua rocks
+* [cloud_storage](https://github.com/leafo/cloud_storage) &mdash; A library for communicating with Google Cloud Storage
+* [sitegen](https://github.com/leafo/sitegen) &mdash; A static site generator, used to generate moonscript.org
+
+## Misc
+* [magick](https://github.com/leafo/magick) &mdash; Lua bindings to ImageMagick for LuaJIT using FFI
+* [lovekit](https://github.com/leafo/lovekit) &mdash; Miscellaneous code for making games with [LÖVE](http://love2d.org/)
+* [saltw-bot](https://github.com/leafo/saltw-bot) &mdash; A non-blocking coroutine driven IRC bot with HTTP scraping
+* [aroma](https://github.com/leafo/aroma) &mdash; A Lua based game engine that runs in Google Chrome using Native Client
+
+## Games
+* [Event Horizon](http://www.ludumdare.com/compo/ludum-dare-25/?action=preview&uid=19392) &mdash; Ludum Dare 25 ([SelectricSimian](https://github.com/SelectricSimian))
+* [X-Moon](http://www.ludumdare.com/compo/ludum-dare-25/?action=preview&uid=4321) &mdash; Ludum Dare 25 ([leafo](http://github.com/leafo))
+* [ExoSlime](http://www.ludumdare.com/compo/ludum-dare-24/?action=preview&uid=4321) &mdash; Ludum Dare 24 ([leafo](http://github.com/leafo))
+* [Wulcan](http://www.ludumdare.com/compo/2012/04/23/wulcan/) &mdash; Ludum Dare 23 ([leafo](http://github.com/leafo)) 
+* [Volcanox](http://www.ludumdare.com/compo/ludum-dare-22/?action=preview&uid=4321) &mdash; Ludum Dare 22 ([leafo](http://github.com/leafo))
+
+
+
+
