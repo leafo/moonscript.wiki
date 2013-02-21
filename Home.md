@@ -1,3 +1,4 @@
-Welcome to the moonscript wiki!
+Welcome to the MoonScript wiki!
 
-[[MoonscriptExamples]]
+* [[MoonscriptExamples]]
+* [[Projects Using MoonScript]]
