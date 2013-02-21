@@ -4,6 +4,7 @@
  * [[Pretty Table Dumper]]
  * [[permutations]]
  * [[Immutable object fields]]
+ * [[Table flattening]]
 
 ## Utilities
 
