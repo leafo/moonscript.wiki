@@ -14,3 +14,25 @@ if err
 
 --~ error!  attempt to index global 'a' (a nil value)
 ```
+An even more suggestive syntax can constructed, thanks to SelectricSimian:
+
+```moon
+try
+    main: ->
+        print a.x
+    catch: (e) ->
+        print 'error!',e
+    finally: ->
+        print 'gets here'
+```
+We are exploiting the fact that Moonscript allows a table with only key-value pairs to be specified without curly braces. The definition of `try` is very simple:
+
+```moon
+try = (t) ->
+    ok,err = pcall t.main
+    if not ok
+        t.catch err
+    t.finally! if t.finally
+```
+
+
