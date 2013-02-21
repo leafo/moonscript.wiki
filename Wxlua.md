@@ -148,7 +148,7 @@ wxm.go!
 
 One of the first things that `wxm` does is make a copy of `wx`, getting rid of the terrible redundancy of having all entries prefixed with 'wx'.  Then basic frame and menu support is provided. The essential idea is this: GUI programming is not so very hard, and an API does not have to reflect its original implementation language (in this case, a fairly old-fashioned dialect of C++).
 
-``moon
+```moon
 -- wxm.moon
 -- 
 wx = require "wx"
