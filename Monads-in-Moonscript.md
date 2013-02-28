@@ -58,6 +58,8 @@ print evalStack computation, {}
 ```
 `bind` is the key function here. You give it an operation on a stack (like `push(4)`) and a _continuation_. `bind` performs the operation, and calls the continuation on the value, giving yet another stack operation.
 
+In this case, we apply the operation `push(4)` to the stack, and call the continuation (there's no value returned in this operation). That calls `bind` with `push(5)`, which is applied, and continues, implicitly passing the object along the chain.
+
 This is a little clumsy, but Moonscript offers a solution which is arguably more straightforward than the author's proposed `sequence` helplper.
 
 ```moon
@@ -85,6 +87,22 @@ print evalStack c2, {}
 I've let `continuation` take a table, not varargs, because passing a table in Moonscript is less fussy than passing multiline arguments to a function. Also I'm no longer bothering to continue pretending that tables are immutable, since these values don't leak out of `sequence` anyway.
 
 You can think of `sequence` as a multi-operation `bind`, where the continuation now gets passed multiple values.
+
+Now, a gneralization is possible that factors out the state representation details from our `push` and `pop`, using the simplification possible with multiple return values:
+
+```moon
+wrap = (operation) -> (argument) -> (stack) ->
+    value, new_obj = operation stack, argument
+    {value:value,stack:new_obj}
+
+push = wrap (value) =>
+    return nil, append @, value
+
+pop = wrap =>
+    return @[1], tail @
+
+```
+Use of the fat arrow is convenient and suggestive of wrapping method calls to be continuation-friendly.
 
 Of course, Moonscript has coroutines, which are a much more efficient built-in way to do this continuation style, but it does illustrate an important functional technique.
 
