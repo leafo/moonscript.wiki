@@ -14,6 +14,8 @@
 ## Moonscript Idioms
 
  * [[Exception Handling]]
+ * [[Monads in MoonScript]]
+
 
 ## Interoperation with Lua Libraries
 
