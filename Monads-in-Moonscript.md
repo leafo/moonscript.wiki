@@ -6,7 +6,7 @@ First we need some immutable list operations, a la Lisp:
 ```moon
 tinsert = table.insert
 
-append = (t,e) ->
+insert = (t,e) ->
     res = [x for x in *t]
     tinsert res,1,e
     res
@@ -21,7 +21,7 @@ The `push` and `pop` operations can be written. We want these to be curried, so 
 ```moon
 push = (element) -> (stack) ->
     value = nil
-    newStack = append stack, element
+    newStack = insert stack, element
     {value: value, stack: newStack}
 
 pop = -> (stack) ->
@@ -86,9 +86,9 @@ print evalStack c2, {}
 ```
 I've let `continuation` take a table, not varargs, because passing a table in Moonscript is less fussy than passing multiline arguments to a function. Also I'm no longer bothering to continue pretending that tables are immutable, since these values don't leak out of `sequence` anyway.
 
-You can think of `sequence` as a multi-operation `bind`, where the continuation now gets passed multiple values.
+You can think of `sequence` as a multi-operation `bind`, where the continuation now gets passed multiple values. But there is a rather serious weakness: if the operations are genuinely asynchronous, then both this sequence and the original blocks while all the operations are in progress. (Imagine that `push` was a socket `send` operation and `pop` was a socket `receive` operation.)
 
-Now, a gneralization is possible that factors out the state representation details from our `push` and `pop`, using the simplification possible with multiple return values:
+A gneralization is possible that factors out the state representation details from our `push` and `pop`, using the simplification possible with multiple return values:
 
 ```moon
 wrap = (operation) -> (argument) -> (stack) ->
@@ -96,7 +96,7 @@ wrap = (operation) -> (argument) -> (stack) ->
     {value:value,stack:new_obj}
 
 push = wrap (value) =>
-    return nil, append @, value
+    return nil, insert @, value
 
 pop = wrap =>
     return @[1], tail @
