@@ -8,7 +8,7 @@ tinsert = table.insert
 
 append = (t,e) ->
     res = [x for x in *t]
-    tinsert res, e
+    tinsert res,1,e
     res
 
 tail = (t) ->
@@ -54,7 +54,7 @@ computation = bind push(4),->
                 result r1..' : '..r2
 
 print evalStack computation, {}
--- "4 : 5"
+-- "5 : 4"
 ```
 `bind` is the key function here. You give it an operation on a stack (like `push(4)`) and a _continuation_. `bind` performs the operation, and calls the continuation on the value, giving yet another stack operation.
 
