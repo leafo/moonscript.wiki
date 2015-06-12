@@ -18,7 +18,7 @@ An even more suggestive syntax can constructed, thanks to SelectricSimian:
 
 ```moon
 try
-    main: ->
+    do: ->
         print a.x
     catch: (e) ->
         print 'error!',e
@@ -29,7 +29,7 @@ We are exploiting the fact that Moonscript allows a table with only key-value pa
 
 ```moon
 try = (t) ->
-    ok,err = pcall t.main
+    ok,err = pcall t["do"]
     if not ok
         t.catch err
     t.finally! if t.finally
