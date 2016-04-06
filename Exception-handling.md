@@ -34,5 +34,23 @@ try = (t) ->
         t.catch err
     t.finally! if t.finally
 ```
+The simple implementation above still differs to what people are usually expecting regarding the _finally_ function.
+_finally_ is to be executed in all cases while our simple approach skips it in the case _catch_ errors again. (Which is not that uncommon.)
 
+This more complex version also returns the evaluated _do_ or _catch_ and thus can be used in assignments.
+```moon
+try = (t) ->
+    -- ok, value = xpcall(t.do, errorHandler)
+    ok, value = pcall(t.do)
+    if ok
+        t.finally! if t.finally
+        return value
+    else
+        handled, backup_value = pcall(-> t.catch(value))
+        t.finally! if t.finally
+        if handled
+            return backup_value
+        else
+            error(backup_value, 2)
+```
 
