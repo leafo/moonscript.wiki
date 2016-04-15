@@ -41,11 +41,10 @@ debug.write = =>
     _write self
 
 debug.print = (...)->
-    remaining = #{...}
-    for arg in *{...}
-        remaining -= 1
-        debug.write arg
-        io.write ', ' unless remaining == 0
+    values = {...}
+    for key, value in pairs(values)
+        debug.write value
+        io.write ', ' if next values, key
     print!
 ```
 
