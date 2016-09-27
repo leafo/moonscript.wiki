@@ -64,7 +64,7 @@ capture = (ok,...) ->
     return ok,t
 
 eval_lua = (lua_code) ->
-    chunk,err = loadstring lua_code, 'tmp'
+    chunk,err = load lua_code, 'tmp'
     if err -- Lua compile error is rare!
         print err
         return
