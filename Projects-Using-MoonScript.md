@@ -15,6 +15,7 @@
 * [NÖN](http://nondev.io) &mdash; A framework you can use to make 2D games in Lua and MoonScript. It's free, open-source, and works on Windows, Mac OS X, Linux, Android, iOS and Ouya.
 * [Moon-Moon](https://github.com/CHickenNuggers/Moon-Moon) &mdash; An IRCv3-compatible bot framework built via MoonScript
 * [TIC](https://nesbox.itch.io/tic) (aka tiny computer) &mdash; a [pico 8](http://www.lexaloffle.com/pico-8.php) clone/descendant that supports moonscript [as of version 0.15.0](https://twitter.com/tic_computer/status/822081314601963520)
+* [Howl](http://howl.io/) &mdash; A lightweight, extensible text editor written in MoonScript.
 
 ## Games
 * [Event Horizon](http://www.ludumdare.com/compo/ludum-dare-25/?action=preview&uid=19392) &mdash; Ludum Dare 25 ([SelectricSimian](https://github.com/SelectricSimian))
