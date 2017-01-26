@@ -304,7 +304,7 @@ evens = filter_odds(my_numbers) -- {2, 4, 6}
 
 
 --------------------------------------------------
--- 5. Switch Statements
+-- 4.2 Switch Statements and Expressions
 --------------------------------------------------
 
 -- Switch statements are a shorthand way of writing multiple `if` statements
@@ -332,7 +332,7 @@ next_even = switch b
 	else error "I can't count that high! D:"
 
 --------------------------------------------------
--- 6. Object Oriented Programming
+-- 5. Object Oriented Programming
 --------------------------------------------------
 
 -- Classes are created using the `class` keyword followed by an identifier,
@@ -373,6 +373,25 @@ b\give_item "shirt"
 -- prints out both "pants" and "shirt"
 print item for item in *a.clothes
 
+-- Class instances have a value `.__class` that are equal to the class object
+-- that created the instance.
+
+assert(b.__class == Person)
+
+-- Variables declared in the body of the class (using the `=` operator) can act
+-- as "private" variables that are only accessible to the class and everything
+-- else in the current scope.
+
+class SomeThings
+	secret = 123
+	log = (msg)-> print "LOG: #{msg}"
+
+	some_method: => log "Hello World: #{secret}"
+
+--------------------------------------------------
+-- 5.1 Inheritance
+--------------------------------------------------
+
 -- The `extends` keyword can be used to inherit properties and methods from
 -- another class.
 
@@ -387,58 +406,26 @@ class Backpack extends Inventory
 -- constructor from `Inventory`, we could use the magical `super` function
 -- during `new()`.
 
+-- When a class extends another, it calls the method `__inherited` on the 
+-- parent class (if it exists). It is always called with the parent and the
+-- child object.
+
 class ParentClass
-	@__inherited: (child)=> -- Fun little snippet for `extends`
+	@__inherited: (child)=>
 		print "#{@__name} was inherited by #{child.__name}"
+	a_method: (a, b) => print a .. ' ' .. b
 
--- Some examples of `super`:
-
+-- Will print 'ParentClass was inherited by MyClass'
 class MyClass extends ParentClass
 	a_method: =>
-		super "hello", "world"
+		super "hello world", "from MyClass!" 
 		assert super == ParentClass
 
--- Class instances have a value `.__class` that are equal to the class object
--- that created the instance.
-
-b = BackPack!
-assert(b.__class == BackPack)
-
--- Variables declared in the body of the class (using the `=` operator) can act
--- as "private" variables that are only accessible to the class and everything
--- else in the current scope.
-
-class SomeThings
-	secret = 123
-	log = (msg)-> print "LOG: #{msg}"
-
-	some_method: => log "Hello World: #{secret}"
-
 --------------------------------------------------
--- 7. Scope
+-- 6. Scope
 --------------------------------------------------
 
--- The `do` statement works as it would in Lua, letting you manually control
--- the scope of local variables.
-
-do
-	x = 5
-	print x -- 5
-print x -- nil
-
--- There's also a neat quirk that lets `do` be used as an expression.
--- Here we use it to create a closure.
-
-counter = do
-	i = 0
-	->
-		i += 1
-		return i
-
-print counter!  -- 1
-print counter!  -- 2
-
--- Because all values are local by default, the `export` keyword can be used to
+-- All values are local by default. The `export` keyword can be used to
 -- declare the variable as a global value.
 
 export var_1, var_2
@@ -448,10 +435,26 @@ export this_is_global_assignment = "Hi!"
 
 -- Classes can also be prefixed with `export` to make them global classes.
 -- Alternatively, all CamelCase variables can be exported automatically using
--- `export ^` and all values can be exported using `export *`.
+-- `export ^`, and all values can be exported using `export *`.
 
--- The `local` keyword can also be used to define variables before they are
--- assigned, much like in Lua.
+-- `do` lets you manually control the scope of local variables.
+
+do
+	x = 5
+print x -- nil
+
+-- Here we use `do` as an expression to create a closure.
+
+counter = do 
+	i = 0
+	->
+		i += 1
+		return i
+
+print counter!  -- 1
+print counter!  -- 2
+
+-- The `local` keyword can be used to define variables before they are assigned.
 
 local var_4
 if something
@@ -466,9 +469,8 @@ if false
 	x = 12
 print x -- 10
 
--- The syntax `local *` can be used to forward-declare all variables. The `^`
--- character can be used instead (`local ^`) to forward declare all CamelCase
--- values.
+-- Use `local *` to forward-declare all variables. 
+-- Alternatively, use `local ^` to forward-declare all CamelCase values.
 
 local *
 
@@ -479,6 +481,10 @@ second = ->
 	print data
 
 data = {}
+
+--------------------------------------------------
+-- 6.1 Import
+--------------------------------------------------
 
 -- Values from a table can be brought to the current scope using the `import`
 -- and `from` keyword. Names in the `import` list can be preceded by `\` if
@@ -496,6 +502,10 @@ import
 	antidisestablishmentarianism
 	from {}
 
+--------------------------------------------------
+-- 6.2 With
+--------------------------------------------------
+
 -- The `with` statement can be used to quickly call and assign values in an
 -- instance of a class or object.
 
@@ -511,6 +521,10 @@ me = create_person "Ryan", {"sister", "sister", "brother", "dad", "mother"}
 with str = "Hello" -- assignment as expression! :D
 	print "original: #{str}"
 	print "upper: #{\upper!}"
+
+--------------------------------------------------
+-- 6.3 Destructuring
+--------------------------------------------------
 
 -- Destructuring can take arrays, tables, and nested tables and convert them
 -- into local variables.
