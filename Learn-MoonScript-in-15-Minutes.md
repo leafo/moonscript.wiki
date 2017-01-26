@@ -1,3 +1,4 @@
+```moonscript
 -- Two dashes start a comment. Comments can go until the end of the line.
 -- MoonScript transpiled to Lua does not keep comments.
 
@@ -535,3 +536,4 @@ print first, second, color
 -- Destructuring can be done anywhere assignment can be done.
 for {left, right} in *{{"hello", "world"}, {"egg", "head"}}
 	print left, right
+```
