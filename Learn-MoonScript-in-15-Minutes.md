@@ -71,7 +71,7 @@ print sum(5, 10)
 
 -- Lua has an idiom of sending the first argument to a function as the object,
 -- like a 'self' object. Using a fat arrow (=>) instead of a skinny arrow (->)
--- automatically creates a `self` variable.
+-- automatically creates a `self` variable. `@x` is a shorthand for `self.x`
 
 func = (num)=> @value + num
 
