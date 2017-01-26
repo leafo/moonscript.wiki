@@ -2,6 +2,9 @@
 -- Two dashes start a comment. Comments can go until the end of the line.
 -- MoonScript transpiled to Lua does not keep comments.
 
+-- MoonsScript transpiles to Lua, and this is a valid MoonScript program!
+-- See what it compiles to on-line at http://moonscript.org/compiler/
+
 -- As a note, MoonScript does not use 'do', 'then', or 'end' like Lua would and
 -- instead uses an indented syntax, much like Python.
 
@@ -128,26 +131,33 @@ if func 1, 2, 3, -- called as func(1, 2, 3, "hello", "world")
 
 some_values = {1, 2, 3, 4}
 
--- Tables can use newlines instead of commas, as well as excluding `{` and `}`.
+-- Tables can use newlines instead of commas.
 
-some_other_values =
+some_other_values = {
 	5, 6
 	7, 8
+}
 
 -- Assignment is done with `:` instead of `=`:
 
-some_values = {
+profile = {
 	name: "Bill"
 	age: 200
 	"favorite food": "rice"
 }
 
--- Curly braces can also be left off when creating a table literal on a single
--- line.
+-- Curly braces can be left off for `key: value` tables.
 
 my_function dance: "Tango", partner: "none" -- :( forever alone
 
 y = type: "dog", legs: 4, tails: 1
+
+profile =
+	height: "4 feet",
+	shoe_size: 13,
+	favorite_foods: -- nested table
+		foo: "ice cream", 
+		bar: "donuts"
 
 -- Tables constructed from variables can use the same name as the variables
 -- by using `:` as a prefix operator.
@@ -214,28 +224,13 @@ for item in *points[1, 10, 2]
 -- Any undesired values can be left off. The second comma is not required if
 -- the step is not included.
 
-for word in *{"these", "are", "some", "words"}[,3] -- Up until the 3rd value.
+words = {"these", "are", "some", "words"}
+for word in *words[,3] 
 	print word
 
 --------------------------------------------------
 -- 4. Control Structures
 --------------------------------------------------
-
-for i=1, 10
-	print i
-
-for i=10, 1, -1 do print i -- Use `do` for single-line loops.
-
-i = 0
-while i < 10
-	continue if i % 2 == 0 -- Continue statement; skip over the rest of the
-	-- current loop.
-	print i
-
-my_numbers = {1, 2, 3, 4, 5, 6}
-odds = for x in *my_numbers
-	continue if x % 2 == 1 -- acts like the opposite of `when`!
-	x -- Used only if odd.
 
 have_coins = false
 if have_coins
@@ -243,28 +238,74 @@ if have_coins
 else
 	print "No coins"
 
-print "Still #{if have_coins then "Got coins" else "No coins"}" -- Inline `if`!
+-- Use `then` for single-line `if`
+if have_coins then "Got coins" else "No coins"
 
+-- `if` can be used as an expression
 is_tall = (name)-> if name == "Rob" then true else false
-message = if is_tall "Rob"
-	"I am very tall"
-else
-	"I am not so tall"
+message = "I am #{if is_tall "Rob" then "very tall" else "not so tall"}"
 print message -- "I am very tall"
 
+-- `unless` is the opposite of `if`
 unless os.date("%A") == "Monday"
 	print "It is not Monday!"
 
--- Conditionals and loops can be used after a statement as well as before,
--- called a "line decorator"
-
-print("It IS Monday!") if os.date("%A") == "Monday" -- Also works on `unless`.
-print "item: #{item}" for item in *items
-
 -- `if`, `elseif`, and `unless` can evaluate assignment as well as expressions.
-
 if x = possibly_nil! -- sets `x` to `possibly_nil()` and evaluates `x`
 	print x
+
+-- Conditionals can be used after a statement as well as before. This is
+-- called a "line decorator".
+
+print("It IS Monday!") if os.date("%A") == "Monday"
+print("It is not Monday..") unless os.date("%A") == "Monday"
+
+-- Note: only after a *statement*!
+-- Does not work: `print("It IS Monday!" if os.date("%A") == "Monday")`
+-- Works: `print(if os.date("%A") == "Monday" then "It IS Monday!")`
+
+--------------------------------------------------
+-- 4.1 Loops
+--------------------------------------------------
+
+for i = 1, 10
+	print i
+
+for i = 10, 1, -1 do print i -- Use `do` for single-line loops.
+
+i = 0
+while i < 10
+	continue if i % 2 == 0 -- Continue statement; skip over the rest
+	-- of the current loop.
+	print i
+
+-- Loops can be used as a line decorator, just like conditionals
+print "item: #{item}" for item in *items
+
+-- Using loops as an expression generates an array table. The last statement
+-- in the block is coerced into an expression and added to the table.
+my_numbers = for i = 1, 6 do i -- {1, 2, 3, 4, 5, 6}
+
+-- use `continue` to filter out values
+odds = for i in *my_numbers
+	continue if i % 2 == 0 -- acts opposite to `when` in comprehensions!
+	i -- Only added to return table if odd
+
+-- A `for` loop returns `nil` when it is the last statement of a function
+-- Use an explicit `return` to generate a table.
+print_squared = (t) -> for x in *t do x*x -- returns `nil`
+squared = (t) -> return for x in *t do x*x -- returns new table of squared values
+
+-- The following does the same as `(t) -> [i for i in *t when i % 2 == 0]`
+-- However, the list comprehension generates better code and is more
+-- readable, so it is recommended to use that instead!
+
+filter_odds = (t) -> 
+	return for x in *t
+		if x % 2 == 0 then x else continue
+
+evens = filter_odds(my_numbers) -- {2, 4, 6}
+
 
 --------------------------------------------------
 -- 5. Switch Statements
@@ -364,7 +405,7 @@ class MyClass extends ParentClass
 -- Class instances have a value `.__class` that are equal to the class object
 -- that created the instance.
 
-local b = BackPack!
+b = BackPack!
 assert(b.__class == BackPack)
 
 -- Variables declared in the body of the class (using the `=` operator) can act
