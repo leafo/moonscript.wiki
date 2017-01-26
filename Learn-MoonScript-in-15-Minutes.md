@@ -1,9 +1,5 @@
-```moonscript
 -- Two dashes start a comment. Comments can go until the end of the line.
 -- MoonScript transpiled to Lua does not keep comments.
-
--- This is a valid MoonScript program! See what it compiles to on-line at:
--- http://moonscript.org/compiler/
 
 -- As a note, MoonScript does not use 'do', 'then', or 'end' like Lua would and
 -- instead uses an indented syntax, much like Python.
@@ -15,10 +11,6 @@
 hello = "world"
 a, b, c = 1, 2, 3
 hello = 123 -- Overwrites `hello` from above.
-
---------------------------------------------------
--- 1.1 Update Assignment
---------------------------------------------------
 
 x = 0
 x += 10 -- x = x + 10
@@ -74,9 +66,9 @@ print sum(5, 10)
 
 -- Lua has an idiom of sending the first argument to a function as the object,
 -- like a 'self' object. Using a fat arrow (=>) instead of a skinny arrow (->)
--- automatically creates a `self` variable.
+-- automatically creates a `self` variable. `@x` is a shorthand for `self.x`.
 
-func = (num)=> @value + num  -- `@x` is a shorthand for `self.x`.
+func = (num)=> @value + num
 
 -- Default arguments can also be used with function literals:
 
@@ -104,24 +96,24 @@ d = x- z -- d = x - z
 -- When there is no space between a variable and string literal, the function
 -- call takes priority over following expressions:
 
-x = func"hello" + 100 -- called as `func("hello") + 100`
-y = func "hello" + 100 -- called as `func("hello" + 100)`
+x = func"hello" + 100 -- func("hello") + 100
+y = func "hello" + 100 -- func("hello" + 100)
 
 -- Arguments to a function can span across multiple lines as long as the
 -- arguments are indented. The indentation can be nested as well.
 
-my_func 5, -- called as `my_func(5, 8, another_func(6, 7, 9, 1, 2), 5, 4)`
-	8, another_func 6, 7, -- called as `another_func(6, 7, 9, 1, 2)`
-		9, 1, 2,
+my_func 5, -- called as my_func(5, 8, another_func(6, 7, 9, 1, 2), 5, 4)
+	8, another_func 6, 7, -- called as
+		9, 1, 2,		  -- another_func(6, 7, 9, 1, 2)
 	5, 4
 
 -- If a function is used at the start of a block, the indentation can be
 -- different than the level of indentation used in a block:
 
-if func 1, 2, 3, -- called as `func(1, 2, 3, "hello", "world")`
+if func 1, 2, 3, -- called as func(1, 2, 3, "hello", "world")
 		"hello",
 		"world"
- 	print "hello"
+	print "hello"
 
 --------------------------------------------------
 -- 3. Tables
@@ -153,7 +145,7 @@ y = type: "dog", legs: 4, tails: 1
 profile =
 	height: "4 feet",
 	shoe_size: 13,
-	favorite_foods: -- Create nested tables with indentation
+	favorite_foods: -- nested table
 		foo: "ice cream", 
 		bar: "donuts"
 
@@ -183,7 +175,6 @@ t =
 
 items = {1, 2, 3, 4}
 doubled = [item * 2 for item in *items]
-
 -- Uses `when` to determine if a value should be included.
 
 slice = [item for item in *items when i > 1 and i < 3]
@@ -212,18 +203,21 @@ thing_copy = {k, v for k, v in pairs thing}
 tuples = {{"hello", "world"}, {"foo", "bar"}}
 table = {unpack tuple for tuple in *tuples}
 
--- Slicing can be done to iterate over only a certain section of an array.
--- It uses the `*` notation for iterating but appends `[start, end, step]`.
+-- Slicing can be done to iterate over only a certain section of an array. It
+-- uses the `*` notation for iterating but appends `[start, end, step]`.
 
--- This syntax can be used in a `for` loop  as well as any comprehensions.
+-- The next example also shows that this syntax can be used in a `for` loop as
+-- well as any comprehensions.
 
-for item in *points[1, 10, 2] do print unpack item
+for item in *points[1, 10, 2]
+	print unpack item
 
 -- Any undesired values can be left off. The second comma is not required if
 -- the step is not included.
 
 words = {"these", "are", "some", "words"}
-for word in *words[,3] do print word
+for word in *words[,3] 
+	print word
 
 --------------------------------------------------
 -- 4. Control Structures
@@ -252,12 +246,12 @@ if x = possibly_nil! -- sets `x` to `possibly_nil()` and evaluates `x`
 	print x
 
 -- Conditionals can be used after a statement as well as before. This is
--- called a "line decorator". Note: only after a *statement*!
+-- called a "line decorator".
 
 is_monday = os.date("%A") == "Monday"
-print("It IS Monday!") if is_monday
-print("It is not Monday..") unless is_monday
---print("It IS Monday!" if is_monday) -- not a statement, would not compile
+print("It IS Monday!") if isMonday
+print("It is not Monday..") unless isMonday
+--print("It IS Monday!" if isMonday) -- Not a statement, does not work
 
 --------------------------------------------------
 -- 4.1 Loops
@@ -268,11 +262,9 @@ for i = 1, 10
 
 for i = 10, 1, -1 do print i -- Use `do` for single-line loops.
 
-for i in *items[1, 4, 2] do print i -- slicing syntax, see (3.1)
-
 i = 0
 while i < 10
-	continue if i % 2 == 0 -- `continue` skips the rest of the current loop
+	continue if i % 2 == 0 -- Continue statement; skip the rest of the loop.
 	print i
 
 -- Loops can be used as a line decorator, just like conditionals
@@ -293,18 +285,15 @@ print_squared = (t) -> for x in *t do x*x -- returns `nil`
 squared = (t) -> return for x in *t do x*x -- returns new table of squares
 
 -- The following does the same as `(t) -> [i for i in *t when i % 2 == 0]`
--- However, the list comprehension generates better code and is more
--- readable, so it is recommended to use that instead!
+-- But list comprehension generates better code and is more readable!
 
 filter_odds = (t) -> 
 	return for x in *t
 		if x % 2 == 0 then x else continue
-
 evens = filter_odds(my_numbers) -- {2, 4, 6}
 
-
 --------------------------------------------------
--- 4.2 Switch Statements and Expressions
+-- 4.2 Switch Statements
 --------------------------------------------------
 
 -- Switch statements are a shorthand way of writing multiple `if` statements
@@ -371,6 +360,7 @@ a\give_item "pants"
 b\give_item "shirt"
 
 -- prints out both "pants" and "shirt"
+
 print item for item in *a.clothes
 
 -- Class instances have a value `.__class` that are equal to the class object
@@ -416,6 +406,7 @@ class ParentClass
 	a_method: (a, b) => print a .. ' ' .. b
 
 -- Will print 'ParentClass was inherited by MyClass'
+
 class MyClass extends ParentClass
 	a_method: =>
 		super "hello world", "from MyClass!" 
@@ -437,7 +428,7 @@ export this_is_global_assignment = "Hi!"
 -- Alternatively, all CamelCase variables can be exported automatically using
 -- `export ^`, and all values can be exported using `export *`.
 
--- `do` lets you manually control the scope of local variables.
+-- `do` lets you manually create a scope, for when you need local variables.
 
 do
 	x = 5
@@ -496,7 +487,6 @@ print add 22
 
 -- Like tables, commas can be excluded from `import` lists to allow for longer
 -- lists of imported items.
-
 import
 	asdf, gh, jkl
 	antidisestablishmentarianism
@@ -540,11 +530,8 @@ obj2 =
 print first, second, color
 
 -- Destructuring can be used in place of `import`.
-
 {:max, :min, random: rand} = math -- rename math.random to rand
 
 -- Destructuring can be done anywhere assignment can be done.
-
 for {left, right} in *{{"hello", "world"}, {"egg", "head"}}
 	print left, right
-```
