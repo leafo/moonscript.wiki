@@ -369,15 +369,20 @@ print item for item in *a.clothes
 
 assert(b.__class == Person)
 
--- Variables declared in the body of the class (using the `=` operator) can act
--- as "private" variables that are only accessible to the class and everything
--- else in the current scope.
+-- Variables declared in class body the using the `=` operator are locals,
+-- so these "private" variables are only accessible within the current scope.
 
-class SomeThings
-	secret = 123
-	log = (msg)-> print "LOG: #{msg}"
+class SomeClass
+	x = 0
+	reveal: ->
+		x += 1
+		print x
 
-	some_method: => log "Hello World: #{secret}"
+a = SomeClass!
+b = SomeClass!
+print a.x -- nil
+a.reveal! -- 1
+b.reveal! -- 2
 
 --------------------------------------------------
 -- 5.1 Inheritance
