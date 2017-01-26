@@ -294,7 +294,7 @@ filter_odds = (t) ->
 evens = filter_odds(my_numbers) -- {2, 4, 6}
 
 --------------------------------------------------
--- 4.2 Switch Statements
+-- 4.2 Switch Statements and Expressions
 --------------------------------------------------
 
 -- Switch statements are a shorthand way of writing multiple `if` statements
@@ -310,9 +310,8 @@ switch name
 	else
 		print "You are neither Dave nor Dan."
 
--- Switches can also be used as expressions, as well as compare multiple
--- values. The values can be on the same line as the `when` clause if they
--- are only one expression.
+-- Switches can be used as expressions, as well as compare multiple values.
+-- If they are only one expression, the values can be on the same line.
 
 b = 4
 next_even = switch b
