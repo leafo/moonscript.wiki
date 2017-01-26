@@ -422,21 +422,25 @@ class SomeThings
 -- 7. Scope
 --------------------------------------------------
 
--- The `do` statment works as it would in Lua.
+-- The `do` statment works as it would in Lua, letting you manually control
+-- the scope of local variables.
 
 do
 	x = 5
-	print x
+	print x -- 5
+print x -- nil
 
 -- There's also a neat quirk that lets `do` be used as an expression.
+-- Here we use it to create a closure.
 
 counter = do
 	i = 0
 	->
 		i += 1
 		return i
-print counter!
-print counter!
+
+print counter!  -- 1
+print counter!  -- 2
 
 -- Because all values are local by default, the `export` keyword can be used to
 -- declare the variable as a global value.
@@ -453,10 +457,10 @@ export this_is_global_assignment = "Hi!"
 -- The `local` keyword can also be used to define variables before they are
 -- assigned, much like in Lua.
 
-local a
+local var_4
 if something
-	a = 1
-print a -- works because `a` was set in this scope, not the `if` scope.
+	var_4 = 1
+print var_4 -- works because `var_4` was set in this scope, not the `if` scope.
 
 -- The `local` keyword can also be used to shadow an existing variable.
 
@@ -477,6 +481,7 @@ first = ->
 
 second = ->
 	print data
+
 data = {}
 
 -- Values from a table can be brought to the current scope using the `import`
