@@ -2,9 +2,6 @@
 -- Two dashes start a comment. Comments can go until the end of the line.
 -- MoonScript transpiled to Lua does not keep comments.
 
--- This is a valid MoonScript program! See what it compiles to on-line at:
--- http://moonscript.org/compiler/
-
 -- As a note, MoonScript does not use 'do', 'then', or 'end' like Lua would and
 -- instead uses an indented syntax, much like Python.
 
@@ -297,7 +294,7 @@ filter_odds = (t) ->
 evens = filter_odds(my_numbers) -- {2, 4, 6}
 
 --------------------------------------------------
--- 4.2 Switch Statements and Expressions
+-- 4.2 Switch Statements
 --------------------------------------------------
 
 -- Switch statements are a shorthand way of writing multiple `if` statements
@@ -313,8 +310,9 @@ switch name
 	else
 		print "You are neither Dave nor Dan."
 
--- Switches can be used as expressions, as well as compare multiple values.
--- If they are only one expression, the values can be on the same line.
+-- Switches can also be used as expressions, as well as compare multiple
+-- values. The values can be on the same line as the `when` clause if they
+-- are only one expression.
 
 b = 4
 next_even = switch b
@@ -490,6 +488,7 @@ print add 22
 
 -- Like tables, commas can be excluded from `import` lists to allow for longer
 -- lists of imported items.
+
 import
 	asdf, gh, jkl
 	antidisestablishmentarianism
@@ -527,15 +526,21 @@ obj2 =
 	properties:
 		color: "green"
 		height: 13.5
+
 {numbers: {first, second}, properties: {:color}} = obj2
+
+print first, second, color -- 1 2 green
+
 -- `first` and `second` return [1] and [2] because they are as an array, but
--- `color` is like `color: color` so it sets itself to the `color` value.
-print first, second, color
+-- `:color` is like `color: color` so it sets itself to the `color` value.
 
 -- Destructuring can be used in place of `import`.
+
 {:max, :min, random: rand} = math -- rename math.random to rand
 
 -- Destructuring can be done anywhere assignment can be done.
+
 for {left, right} in *{{"hello", "world"}, {"egg", "head"}}
 	print left, right
+
 ```
