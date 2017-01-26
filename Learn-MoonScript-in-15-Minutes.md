@@ -74,9 +74,9 @@ print sum(5, 10)
 
 -- Lua has an idiom of sending the first argument to a function as the object,
 -- like a 'self' object. Using a fat arrow (=>) instead of a skinny arrow (->)
--- automatically creates a `self` variable. `@x` is a shorthand for `self.x`.
+-- automatically creates a `self` variable.
 
-func = (num)=> @value + num
+func = (num)=> @value + num  -- `@x` is a shorthand for `self.x`.
 
 -- Default arguments can also be used with function literals:
 
@@ -104,21 +104,21 @@ d = x- z -- d = x - z
 -- When there is no space between a variable and string literal, the function
 -- call takes priority over following expressions:
 
-x = func"hello" + 100 -- func("hello") + 100
-y = func "hello" + 100 -- func("hello" + 100)
+x = func"hello" + 100 -- called as `func("hello") + 100`
+y = func "hello" + 100 -- called as `func("hello" + 100)`
 
 -- Arguments to a function can span across multiple lines as long as the
 -- arguments are indented. The indentation can be nested as well.
 
-my_func 5, -- called as my_func(5, 8, another_func(6, 7, 9, 1, 2), 5, 4)
-	8, another_func 6, 7, -- called as another_func(6, 7, 9, 1, 2)
+my_func 5, -- called as `my_func(5, 8, another_func(6, 7, 9, 1, 2), 5, 4)`
+	8, another_func 6, 7, -- called as `another_func(6, 7, 9, 1, 2)`
 		9, 1, 2,
 	5, 4
 
 -- If a function is used at the start of a block, the indentation can be
 -- different than the level of indentation used in a block:
 
-if func 1, 2, 3, -- called as func(1, 2, 3, "hello", "world")
+if func 1, 2, 3, -- called as `func(1, 2, 3, "hello", "world")`
 		"hello",
 		"world"
  	print "hello"
@@ -153,7 +153,7 @@ y = type: "dog", legs: 4, tails: 1
 profile =
 	height: "4 feet",
 	shoe_size: 13,
-	favorite_foods: -- nested table
+	favorite_foods: -- Create nested tables with indentation
 		foo: "ice cream", 
 		bar: "donuts"
 
@@ -212,21 +212,18 @@ thing_copy = {k, v for k, v in pairs thing}
 tuples = {{"hello", "world"}, {"foo", "bar"}}
 table = {unpack tuple for tuple in *tuples}
 
--- Slicing can be done to iterate over only a certain section of an array. It
--- uses the `*` notation for iterating but appends `[start, end, step]`.
+-- Slicing can be done to iterate over only a certain section of an array.
+-- It uses the `*` notation for iterating but appends `[start, end, step]`.
 
--- The next example also shows that this syntax can be used in a `for` loop as
--- well as any comprehensions.
+-- This syntax can be used in a `for` loop  as well as any comprehensions.
 
-for item in *points[1, 10, 2]
-	print unpack item
+for item in *points[1, 10, 2] do print unpack item
 
 -- Any undesired values can be left off. The second comma is not required if
 -- the step is not included.
 
 words = {"these", "are", "some", "words"}
-for word in *words[,3] 
-	print word
+for word in *words[,3] do print word
 
 --------------------------------------------------
 -- 4. Control Structures
@@ -255,14 +252,12 @@ if x = possibly_nil! -- sets `x` to `possibly_nil()` and evaluates `x`
 	print x
 
 -- Conditionals can be used after a statement as well as before. This is
--- called a "line decorator".
+-- called a "line decorator". Note: only after a *statement*!
 
-print("It IS Monday!") if os.date("%A") == "Monday"
-print("It is not Monday..") unless os.date("%A") == "Monday"
-
--- Note: only after a *statement*!
--- Does not work: `print("It IS Monday!" if os.date("%A") == "Monday")`
--- Works: `print(if os.date("%A") == "Monday" then "It IS Monday!")`
+is_monday = os.date("%A") == "Monday"
+print("It IS Monday!") if is_monday
+print("It is not Monday..") unless is_monday
+--print("It IS Monday!" if is_monday) -- not a statement, would not compile
 
 --------------------------------------------------
 -- 4.1 Loops
@@ -273,10 +268,11 @@ for i = 1, 10
 
 for i = 10, 1, -1 do print i -- Use `do` for single-line loops.
 
+for i in *items[1, 4, 2] do print i -- slicing syntax, see (3.1)
+
 i = 0
 while i < 10
-	continue if i % 2 == 0 -- Continue statement; skip over the rest
-	-- of the current loop.
+	continue if i % 2 == 0 -- `continue` skips the rest of the current loop
 	print i
 
 -- Loops can be used as a line decorator, just like conditionals
@@ -294,7 +290,7 @@ odds = for i in *my_numbers
 -- A `for` loop returns `nil` when it is the last statement of a function
 -- Use an explicit `return` to generate a table.
 print_squared = (t) -> for x in *t do x*x -- returns `nil`
-squared = (t) -> return for x in *t do x*x -- returns new table of squared values
+squared = (t) -> return for x in *t do x*x -- returns new table of squares
 
 -- The following does the same as `(t) -> [i for i in *t when i % 2 == 0]`
 -- However, the list comprehension generates better code and is more
