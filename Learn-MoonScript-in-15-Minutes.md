@@ -422,7 +422,7 @@ class SomeThings
 -- 7. Scope
 --------------------------------------------------
 
--- The `do` statment works as it would in Lua, letting you manually control
+-- The `do` statement works as it would in Lua, letting you manually control
 -- the scope of local variables.
 
 do
