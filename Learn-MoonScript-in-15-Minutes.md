@@ -50,7 +50,7 @@ some_string = "This is an #{some_string}" -- Becomes 'This is an ex\nample'
 
 -- Functions are written using arrows:
 
-my_function = -> -- compiles to function() end
+my_function = -> -- compiles to `function() end`
 my_function() -- calls an empty function
 
 -- Functions can be called without using parenthesis. Parentheses may still be
@@ -241,14 +241,14 @@ else
 -- Use `then` for single-line `if`
 if have_coins then "Got coins" else "No coins"
 
--- `if` can be used as an expression
-is_tall = (name)-> if name == "Rob" then true else false
-message = "I am #{if is_tall "Rob" then "very tall" else "not so tall"}"
-print message -- "I am very tall"
-
 -- `unless` is the opposite of `if`
 unless os.date("%A") == "Monday"
 	print "It is not Monday!"
+
+-- `if` and `unless` can be used as expressions
+is_tall = (name)-> if name == "Rob" then true else false
+message = "I am #{if is_tall "Rob" then "very tall" else "not so tall"}"
+print message -- "I am very tall"
 
 -- `if`, `elseif`, and `unless` can evaluate assignment as well as expressions.
 if x = possibly_nil! -- sets `x` to `possibly_nil()` and evaluates `x`
