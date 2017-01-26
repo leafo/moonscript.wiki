@@ -2,8 +2,8 @@
 -- Two dashes start a comment. Comments can go until the end of the line.
 -- MoonScript transpiled to Lua does not keep comments.
 
--- MoonsScript transpiles to Lua, and this is a valid MoonScript program!
--- See what it compiles to on-line at http://moonscript.org/compiler/
+-- This is a valid MoonScript program! See what it compiles to on-line at:
+-- http://moonscript.org/compiler/
 
 -- As a note, MoonScript does not use 'do', 'then', or 'end' like Lua would and
 -- instead uses an indented syntax, much like Python.
