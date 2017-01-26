@@ -148,8 +148,6 @@ profile = {
 
 -- Curly braces can be left off for `key: value` tables.
 
-my_function dance: "Tango", partner: "none" -- :( forever alone
-
 y = type: "dog", legs: 4, tails: 1
 
 profile =
@@ -158,6 +156,8 @@ profile =
 	favorite_foods: -- nested table
 		foo: "ice cream", 
 		bar: "donuts"
+
+my_function dance: "Tango", partner: "none" -- :( forever alone
 
 -- Tables constructed from variables can use the same name as the variables
 -- by using `:` as a prefix operator.
