@@ -35,7 +35,7 @@ mple" -- local some_string = "exa\nmple"
 -- Strings can also have interpolated values, or values that are evaluated and
 -- then placed inside of a string.
 
-some_string = "This is an #{some_string}" -- Becomes 'This is an ex\nample'
+some_string = "This is an #{some_string}" -- Becomes 'This is an exa\nmple'
 
 --------------------------------------------------
 -- 2.1. Function Literals
