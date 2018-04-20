@@ -30,7 +30,7 @@ b and= true or false -- b = b and (true or false)
 -- the middle of a line without requiring a \.
 
 some_string = "exa
-mple" -- local some_string = "exa\nple"
+mple" -- local some_string = "exa\nmple"
 
 -- Strings can also have interpolated values, or values that are evaluated and
 -- then placed inside of a string.
