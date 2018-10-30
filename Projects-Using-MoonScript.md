@@ -23,5 +23,6 @@
 * [ExoSlime](http://www.ludumdare.com/compo/ludum-dare-24/?action=preview&uid=4321) &mdash; Ludum Dare 24 ([leafo](http://github.com/leafo))
 * [Wulcan](http://www.ludumdare.com/compo/2012/04/23/wulcan/) &mdash; Ludum Dare 23 ([leafo](http://github.com/leafo)) 
 * [Volcanox](http://www.ludumdare.com/compo/ludum-dare-22/?action=preview&uid=4321) &mdash; Ludum Dare 22 ([leafo](http://github.com/leafo))
-
+* [Zebra Painting](https://s-ol.itch.io/zebra-painting) &mdash; A Game By It's Cover 2018 ([s-ol])(/s-ol))
+* [vision-training-kit](https://s-ol.itch.io/vision-training-kit) &mdash; A Game By It's Cover 2016 ([s-ol])(/s-ol))
 
