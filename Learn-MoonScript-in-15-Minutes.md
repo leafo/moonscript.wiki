@@ -352,7 +352,7 @@ inv\add_item "pants"
 class Person
 	clothes: {}
 	give_item: (name)=>
-		table.insert @clothes name
+		table.insert @clothes, name
 
 a = Person!
 b = Person!
